@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Validation Demo</title>
+
+    
+
+    <style>
+        body {
+            font-family: Arial;
+        }
+
+        .title {
+            text-align: center;
+            background: #9fd3c7;
+            padding: 10px;
+            width: 200px;
+            margin: 20px auto;
+        }
+
+        .box {
+            margin-left: 50px;
+        }
+
+        #output {
+            margin-top: 30px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="title">Valid user name</div>
+
+    <div class="box">
+        <label>Name</label>
+        <input type="text" id="name" placeholder="Vishal">
+        <br><br>
+
+        <button onclick="validate()">Enter</button>
+
+        <div id="output"></div>
+    </div>
+ <script>
+        function validate() {
+
+            let name = document.getElementById("name").value;
+
+        
+            if (name === "") {
+                alert("Name cannot be empty");
+                return;
+            }
+
+            
+            let result = confirm("You have entered " + name + " press OK to continue");
+
+            
+            if (result === true) {
+                document.getElementById("output").innerHTML =
+                    "You have confirmed to continue";
+            } else {
+                document.getElementById("output").innerHTML =
+                    "cannot proceed further you cancelled it";
+            }
+        }
+    </script>
+</body>
+</html>
